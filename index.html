@@ -423,8 +423,8 @@ function resize3D() {
   const needH = H * 1.55, needW = W * 1.9;
   const dH = needH / 2 / Math.tan(vFov / 2);
   const dW = needW / 2 / (Math.tan(vFov / 2) * camera.aspect);
-  camera.position.set(0, 0.95, Math.max(dH, dW));
-  camera.lookAt(0, -0.3, 0);
+  camera.position.set(0, 0.35, Math.max(dH, dW));
+  camera.lookAt(0, 0, 0);
   camera.updateProjectionMatrix();
 }
 
