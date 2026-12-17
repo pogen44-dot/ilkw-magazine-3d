@@ -124,14 +124,14 @@
     position: fixed; z-index: 30;
     top: max(20px, env(safe-area-inset-top)); left: max(22px, env(safe-area-inset-left));
     display: flex; gap: 18px; align-items: baseline;
-    font-size: 12px; letter-spacing: .08em;
+    font-size: 12px; letter-spacing: -.01em;
   }
   #menu button {
     background: none; border: 0; padding: 4px 0; cursor: pointer;
-    color: var(--ink-dim); font: inherit; letter-spacing: inherit;
+    color: rgba(255,255,255,.62); font: inherit; letter-spacing: inherit;
     border-bottom: 1px solid transparent; transition: color .2s ease, border-color .2s ease;
   }
-  #menu button:hover, #menu button.on { color: var(--ink); border-bottom-color: rgba(255,255,255,.4); }
+  #menu button:hover, #menu button.on { color: #fff; border-bottom-color: rgba(255,255,255,.4); }
   #menu button:focus-visible { outline: 1px solid rgba(255,255,255,.6); outline-offset: 3px; }
   body.reading #menu { display: none; }
 
@@ -145,7 +145,7 @@
   }
   .panel.open { opacity: 1; visibility: visible; transition: opacity .45s ease; }
   .panel .inner { max-width: 1120px; margin: 0 auto; padding: 110px 28px 80px; }
-  .panel h2 { font-size: 13px; font-weight: 500; letter-spacing: .18em; color: var(--ink-dim); margin-bottom: 44px; }
+  .panel h2 { font-size: 15px; font-weight: 500; letter-spacing: -.01em; color: rgba(255,255,255,.7); margin-bottom: 44px; }
   .panel .x {
     position: fixed; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right));
     width: 44px; height: 44px; border-radius: 50%;
@@ -154,21 +154,21 @@
   }
   .panel .x:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.4); }
   .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
-  .cols h3 { font-size: 15px; font-weight: 600; color: rgba(255,255,255,.9); margin-bottom: 18px; }
+  .cols h3 { font-size: 15px; font-weight: 600; letter-spacing: -.02em; color: #fff; margin-bottom: 18px; }
   .cols ul { list-style: none; }
   .cols li {
     position: relative; padding-left: 14px; margin-bottom: 14px;
-    font-size: 14px; line-height: 1.75; color: var(--ink);
+    font-size: 14px; line-height: 1.75; letter-spacing: -.02em; color: rgba(255,255,255,.88);
   }
-  .cols li::before { content: "·"; position: absolute; left: 0; color: var(--ink-dim); }
+  .cols li::before { content: "·"; position: absolute; left: 0; color: rgba(255,255,255,.6); }
   .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .quote {
     border: 1px solid rgba(255,255,255,.12); border-radius: 4px;
     background: rgba(255,255,255,.03); padding: 28px 26px 22px;
     display: flex; flex-direction: column; justify-content: space-between; gap: 28px;
   }
-  .quote p { font-size: 14px; line-height: 1.8; color: var(--ink); }
-  .quote cite { font-style: normal; font-size: 12px; letter-spacing: .08em; color: var(--ink-dim); text-align: right; }
+  .quote p { font-size: 14px; line-height: 1.8; letter-spacing: -.02em; color: rgba(255,255,255,.88); }
+  .quote cite { font-style: normal; font-size: 12px; letter-spacing: -.01em; color: rgba(255,255,255,.62); text-align: right; }
   @media (max-width: 760px) {
     .cols, .quotes { grid-template-columns: 1fr; gap: 32px; }
     .panel .inner { padding-top: 90px; }
@@ -184,14 +184,14 @@
 </div>
 
 <nav id="menu">
-  <button data-panel="p-review">강점과 보완점</button>
-  <button data-panel="p-words">팀원 한마디</button>
+  <button data-panel="p-review">스토리텔링 기말 회고</button>
+  <button data-panel="p-words">줍줍상회의 한마디</button>
 </nav>
 
 <section class="panel" id="p-review" aria-hidden="true">
   <button class="x" aria-label="닫기">&times;</button>
   <div class="inner">
-    <h2>REVIEW</h2>
+    <h2>스토리텔링 기말 회고</h2>
     <div class="cols">
       <div>
         <h3>우리 팀의 강점</h3>
@@ -225,7 +225,7 @@
 <section class="panel" id="p-words" aria-hidden="true">
   <button class="x" aria-label="닫기">&times;</button>
   <div class="inner">
-    <h2>REVIEW</h2>
+    <h2>줍줍상회의 한마디</h2>
     <div class="quotes">
       <div class="quote">
         <p>이전 프로젝트에서는 AI를 유료로 구독하지 않았었고, AI마다 어떤 부분을 잘하고 못하는지 몰랐었는데 이번 프로젝트로 여러 AI 서비스를 유료 구독 하면서 뼈저리게 깨달았습니다.. 깨달음을 얻으면서 작업 속도도 빨라지고 결과물도 만족스럽게 나왔던 것 같습니다.</p>
